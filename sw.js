@@ -1,5 +1,5 @@
 /* Service Worker for POJ IME (network-first app shell + cache-first fonts/icons) */
-const CACHE_NAME = "poj-ime-cache-v4";
+const CACHE_NAME = "poj-ime-cache-v5";
 
 const CORE_ASSETS = [
   "./",

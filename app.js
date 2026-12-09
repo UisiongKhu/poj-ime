@@ -277,14 +277,30 @@
     return true;
   }
 
+  // Detect touch-primary devices (phones/tablets) so accidental soft-keyboard Shift taps never switch modes
+  function isTouchPrimaryDevice() {
+    if (!window.matchMedia) return false;
+    return (
+      window.matchMedia("(pointer: coarse)").matches &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
+  }
+
   // Primary keyboard handler inside the single textarea
   editor.addEventListener("keydown", function (e) {
-    // 1. Shift-tap detection (works in both POJ and EN modes)
+    // 1. Shift-tap detection (PC/physical pointer devices only; disabled on touch devices)
     if (e.key === "Shift") {
-      if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !e.isComposing) {
+      if (
+        !isTouchPrimaryDevice() &&
+        !e.repeat &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !e.metaKey &&
+        !e.isComposing
+      ) {
         shiftTapArmed = true;
         shiftDownAt = Date.now();
-      } else if (e.repeat) {
+      } else {
         shiftTapArmed = false;
       }
       return;
@@ -323,7 +339,7 @@
   editor.addEventListener("keyup", function (e) {
     if (e.key === "Shift" && shiftTapArmed) {
       shiftTapArmed = false;
-      if (Date.now() - shiftDownAt <= SHIFT_TAP_MAX_MS) {
+      if (!isTouchPrimaryDevice() && Date.now() - shiftDownAt <= SHIFT_TAP_MAX_MS) {
         toggleMode({ toast: true });
       }
     }
