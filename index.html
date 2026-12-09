@@ -30,7 +30,7 @@
       <header class="topbar">
         <div class="brand">
           <h1 class="brand-title">POJ IME</h1>
-          <span class="brand-subtitle">Based on <a class="brand-link" href="https://help.keyman.com/keyboard/taigi_viet_telex/2.0.1/taigi_viet_telex" target="_blank" rel="noopener noreferrer">taigi_viet_telex 2.0.1</a> from cathaylab</span>
+          <span class="brand-subtitle">Based on <a class="brand-link" href="https://keyman.com/en/keyboards/taigi_viet_telex" target="_blank" rel="noopener noreferrer">taigi_viet_telex 2.0.1</a> from cathaylab</span>
         </div>
 
         <div class="mode-controls">
@@ -69,35 +69,66 @@
             <span>switch</span>
           </span>
 
-          <div
-            id="mode-switch"
-            class="mode-switch"
-            role="group"
-            aria-label="Input language mode"
-          >
-            <span class="mode-thumb" aria-hidden="true"></span>
-            <button
-              id="btn-mode-poj"
-              type="button"
-              class="mode-btn"
-              data-set-mode="POJ"
-              aria-pressed="true"
-              title="Pe̍h-ōe-jī input mode"
+          <div class="switch-stack">
+            <div
+              id="mode-switch"
+              class="mode-switch"
+              role="group"
+              aria-label="Input language mode"
             >
-              <span class="mode-dot" aria-hidden="true"></span>
-              <span>POJ</span>
-            </button>
-            <button
-              id="btn-mode-en"
-              type="button"
-              class="mode-btn"
-              data-set-mode="EN"
-              aria-pressed="false"
-              title="English passthrough mode"
+              <span class="mode-thumb" aria-hidden="true"></span>
+              <button
+                id="btn-mode-poj"
+                type="button"
+                class="mode-btn"
+                data-set-mode="POJ"
+                aria-pressed="true"
+                title="Pe̍h-ōe-jī input mode"
+              >
+                <span class="mode-dot" aria-hidden="true"></span>
+                <span>POJ</span>
+              </button>
+              <button
+                id="btn-mode-en"
+                type="button"
+                class="mode-btn"
+                data-set-mode="EN"
+                aria-pressed="false"
+                title="English passthrough mode"
+              >
+                <span class="mode-dot" aria-hidden="true"></span>
+                <span>EN</span>
+              </button>
+            </div>
+
+            <div
+              id="font-size-switch"
+              class="font-size-switch"
+              role="group"
+              aria-label="Font size"
             >
-              <span class="mode-dot" aria-hidden="true"></span>
-              <span>EN</span>
-            </button>
+              <button
+                id="btn-font-dec"
+                type="button"
+                class="size-btn"
+                title="Decrease font size"
+                aria-label="Decrease font size"
+              >A−</button>
+              <button
+                id="btn-font-reset"
+                type="button"
+                class="size-readout"
+                title="Reset font size to default (20px)"
+                aria-label="Reset font size"
+              >20</button>
+              <button
+                id="btn-font-inc"
+                type="button"
+                class="size-btn"
+                title="Increase font size"
+                aria-label="Increase font size"
+              >A+</button>
+            </div>
           </div>
         </div>
       </header>
@@ -151,6 +182,8 @@
             </svg>
             <span>Clear</span>
           </button>
+
+          <span class="actions-sep" aria-hidden="true">|</span>
 
           <button
             id="btn-guide"

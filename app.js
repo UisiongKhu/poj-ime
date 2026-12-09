@@ -6,7 +6,11 @@
     mode: "poj_ime_mode_v1",
     theme: "poj_ime_theme_v1",
     font: "poj_ime_font_v1",
+    fontSize: "poj_ime_font_size_v1",
   };
+
+  const FONT_SIZES = [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36];
+  const DEFAULT_FONT_SIZE = 20;
 
   // All bundled POJ fonts:
   // extend: true = visually verified clean rendering of i + tone mark + U+0323 (no extra dot on i)
@@ -362,6 +366,9 @@
     charCounter.textContent =
       charCount + (charCount === 1 ? " char · " : " chars · ") +
       wordCount + (wordCount === 1 ? " word" : " words");
+    const isEmpty = val.length === 0;
+    btnCopy.disabled = isEmpty;
+    btnClear.disabled = isEmpty;
     saveStorage(STORAGE_KEYS.text, val);
   }
 
@@ -673,11 +680,53 @@
     }
   });
 
+  // Font size management
+  const btnFontDec = document.getElementById("btn-font-dec");
+  const btnFontReset = document.getElementById("btn-font-reset");
+  const btnFontInc = document.getElementById("btn-font-inc");
+  let currentFontSize = DEFAULT_FONT_SIZE;
+
+  function applyFontSize(px, options) {
+    const opts = options || {};
+    const parsed = Number(px);
+    const closest = FONT_SIZES.reduce(function (best, s) {
+      return Math.abs(s - parsed) < Math.abs(best - parsed) ? s : best;
+    }, DEFAULT_FONT_SIZE);
+    currentFontSize = closest;
+    htmlEl.style.setProperty("--editor-font-size", closest + "px");
+    if (btnFontReset) btnFontReset.textContent = String(closest);
+    if (btnFontDec) btnFontDec.disabled = closest <= FONT_SIZES[0];
+    if (btnFontInc) btnFontInc.disabled = closest >= FONT_SIZES[FONT_SIZES.length - 1];
+    saveStorage(STORAGE_KEYS.fontSize, String(closest));
+    if (opts.refocus) editor.focus();
+  }
+
+  if (btnFontDec) {
+    btnFontDec.addEventListener("click", function () {
+      const idx = FONT_SIZES.indexOf(currentFontSize);
+      if (idx > 0) applyFontSize(FONT_SIZES[idx - 1], { refocus: true });
+    });
+  }
+  if (btnFontInc) {
+    btnFontInc.addEventListener("click", function () {
+      const idx = FONT_SIZES.indexOf(currentFontSize);
+      if (idx >= 0 && idx < FONT_SIZES.length - 1) applyFontSize(FONT_SIZES[idx + 1], { refocus: true });
+    });
+  }
+  if (btnFontReset) {
+    btnFontReset.addEventListener("click", function () {
+      applyFontSize(DEFAULT_FONT_SIZE, { refocus: true });
+    });
+  }
+
   // Bootstrap saved preferences
   (function init() {
     renderFontMenu();
     const savedFont = loadStorage(STORAGE_KEYS.font, "andika");
     applyFont(savedFont, { refocus: false });
+
+    const savedSize = loadStorage(STORAGE_KEYS.fontSize, String(DEFAULT_FONT_SIZE));
+    applyFontSize(savedSize, { refocus: false });
 
     const savedTheme = loadStorage(STORAGE_KEYS.theme, null);
     if (savedTheme === "dark" || savedTheme === "light") {
