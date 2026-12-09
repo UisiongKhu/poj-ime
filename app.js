@@ -611,10 +611,14 @@
   });
 
   // Theme management
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   function applyTheme(theme) {
     const isDark = theme === "dark";
     htmlEl.setAttribute("data-theme", isDark ? "dark" : "light");
     btnTheme.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#191715" : "#f6f4ef");
+    }
     saveStorage(STORAGE_KEYS.theme, isDark ? "dark" : "light");
   }
 
@@ -622,6 +626,51 @@
     const current = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
     applyTheme(current === "dark" ? "light" : "dark");
     editor.focus();
+  });
+
+  // PWA Service Worker & Install Prompt
+  const btnInstall = document.getElementById("btn-install");
+  let deferredInstallPrompt = null;
+
+  if (
+    "serviceWorker" in navigator &&
+    (window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  ) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {
+        // Ignore registration errors in restricted contexts
+      });
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnInstall) {
+      btnInstall.hidden = false;
+    }
+  });
+
+  if (btnInstall) {
+    btnInstall.addEventListener("click", async function () {
+      if (!deferredInstallPrompt) return;
+      btnInstall.hidden = true;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      editor.focus();
+    });
+  }
+
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    if (btnInstall) {
+      btnInstall.hidden = true;
+    }
   });
 
   // Bootstrap saved preferences
