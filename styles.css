@@ -452,6 +452,7 @@ body {
   border-radius: var(--radius-pill);
   background: var(--active-soft);
   color: var(--active-accent);
+  font-family: var(--font-poj);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;

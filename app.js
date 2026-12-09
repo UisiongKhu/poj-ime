@@ -186,7 +186,7 @@
     saveStorage(STORAGE_KEYS.mode, mode);
 
     if (opts.toast && (changed || opts.forceToast)) {
-      showModeToast(mode === "POJ" ? "POJ · 白話字" : "EN · English");
+      showModeToast(mode === "POJ" ? "POJ · Pe̍h-ōe-jī" : "EN · English");
     }
     if (opts.refocus) {
       editor.focus();
