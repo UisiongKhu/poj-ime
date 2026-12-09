@@ -1,5 +1,5 @@
 /* Service Worker for POJ IME (offline-first app shell + lazy font caching) */
-const CACHE_NAME = "poj-ime-cache-v2";
+const CACHE_NAME = "poj-ime-cache-v3";
 
 const CORE_ASSETS = [
   "./",
