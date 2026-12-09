@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nan-Latn-TW" data-mode="POJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POJ IME — Taigi Viet Telex Web Input Method</title>
+  <meta
+    name="description"
+    content="Web-based Taiwanese Pe̍h-ōe-jī (POJ) input method implementing Keyman taigi_viet_telex 2.0.1. Type POJ directly in your browser with Shift-tap POJ/EN switching."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="workspace" aria-label="POJ Input Workspace">
+      <header class="topbar">
+        <div class="brand">
+          <h1 class="brand-title">POJ IME</h1>
+          <span class="brand-subtitle">Based on <a class="brand-link" href="https://help.keyman.com/keyboard/taigi_viet_telex/2.0.1/taigi_viet_telex" target="_blank" rel="noopener noreferrer">taigi_viet_telex 2.0.1</a> from cathaylab</span>
+        </div>
+
+        <div class="mode-controls">
+          <div id="font-picker" class="font-picker">
+            <button
+              id="btn-font"
+              type="button"
+              class="action-btn font-btn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="font-menu"
+              title="Choose POJ font"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20 10 4l6 16"></path>
+                <path d="M6.5 14h7"></path>
+                <path d="M17 11c1.8 0 3 1 3 2.8V20"></path>
+                <path d="M20 16h-2.2a2.2 2.2 0 1 0 0 4H20"></path>
+              </svg>
+              <span id="font-label" class="font-btn-label">Andika</span>
+              <svg class="font-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div
+              id="font-menu"
+              class="font-menu"
+              role="listbox"
+              aria-label="POJ fonts"
+              hidden
+            ></div>
+          </div>
+
+          <span class="shift-hint" title="Tap Shift inside the text area to switch between POJ and EN">
+            <kbd class="kbd">Shift</kbd>
+            <span>switch</span>
+          </span>
+
+          <div
+            id="mode-switch"
+            class="mode-switch"
+            role="group"
+            aria-label="Input language mode"
+          >
+            <span class="mode-thumb" aria-hidden="true"></span>
+            <button
+              id="btn-mode-poj"
+              type="button"
+              class="mode-btn"
+              data-set-mode="POJ"
+              aria-pressed="true"
+              title="Pe̍h-ōe-jī input mode"
+            >
+              <span class="mode-dot" aria-hidden="true"></span>
+              <span>POJ</span>
+            </button>
+            <button
+              id="btn-mode-en"
+              type="button"
+              class="mode-btn"
+              data-set-mode="EN"
+              aria-pressed="false"
+              title="English passthrough mode"
+            >
+              <span class="mode-dot" aria-hidden="true"></span>
+              <span>EN</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="sheet">
+        <textarea
+          id="poj-editor"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          autofocus
+          aria-label="POJ text editor"
+          placeholder="Start typing in POJ… e.g. Tair-gis Pehj-oej-jij → Tâi-gí Pe̍h-ōe-jī (tap Shift for EN)"
+        ></textarea>
+        <div id="mode-toast" class="mode-toast" role="status" aria-live="polite">
+          POJ · 白話字
+        </div>
+      </div>
+
+      <footer class="bottombar">
+        <div class="status-group">
+          <span id="char-counter" class="counter">0 chars · 0 words</span>
+          <span id="conversion-pill" class="conversion-pill" aria-live="off"></span>
+        </div>
+
+        <div class="actions">
+          <button
+            id="btn-copy"
+            type="button"
+            class="action-btn"
+            title="Copy all text"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-label">Copy</span>
+          </button>
+
+          <button
+            id="btn-clear"
+            type="button"
+            class="action-btn"
+            title="Clear editor"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            </svg>
+            <span>Clear</span>
+          </button>
+
+          <button
+            id="btn-guide"
+            type="button"
+            class="action-btn"
+            aria-haspopup="dialog"
+            aria-controls="guide-backdrop"
+            title="Taigi Viet Telex key reference"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"></path>
+            </svg>
+            <span>Keys</span>
+          </button>
+
+          <button
+            id="btn-theme"
+            type="button"
+            class="action-btn icon-only"
+            aria-label="Toggle dark theme"
+            title="Toggle light / dark theme"
+          >
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Key Reference Modal -->
+  <div
+    id="guide-backdrop"
+    class="guide-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-title"
+    hidden
+  >
+    <div class="guide-dialog">
+      <div class="guide-header">
+        <h2 id="guide-title" class="guide-title">Taigi Viet Telex 2.0.1 Reference</h2>
+        <button id="btn-guide-close" type="button" class="action-btn icon-only" aria-label="Close reference">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="guide-section">
+        <h3>Tone Marks (after vowel or syllable)</h3>
+        <div class="tone-grid">
+          <div class="tone-cell"><span class="tone-key">a + s</span><span><span class="tone-out">á</span><span class="tone-num">2</span></span></div>
+          <div class="tone-cell"><span class="tone-key">a + f</span><span><span class="tone-out">à</span><span class="tone-num">3</span></span></div>
+          <div class="tone-cell"><span class="tone-key">a + r</span><span><span class="tone-out">â</span><span class="tone-num">5</span></span></div>
+          <div class="tone-cell"><span class="tone-key">a + j</span><span><span class="tone-out">ā</span><span class="tone-num">7</span></span></div>
+          <div class="tone-cell"><span class="tone-key">ah + j</span><span><span class="tone-out">a̍h</span><span class="tone-num">8</span></span></div>
+          <div class="tone-cell"><span class="tone-key">a + w</span><span><span class="tone-out">ă</span><span class="tone-num">9</span></span></div>
+          <div class="tone-cell"><span class="tone-key">a + x</span><span><span class="tone-out">ã</span><span class="tone-num">~</span></span></div>
+          <div class="tone-cell"><span class="tone-key">a + z</span><span><span class="tone-out">a&#x0323;</span><span class="tone-num">.</span></span></div>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3>Shortcuts &amp; Special Letters</h3>
+        <ul class="guide-list">
+          <li><span class="tone-key">oo / q</span><span class="tone-out">o͘</span></li>
+          <li><span class="tone-key">nn</span><span class="tone-out">ⁿ</span></li>
+          <li><span class="tone-key">d</span><span class="tone-out">ch</span></li>
+          <li><span class="tone-key">x</span><span class="tone-out">chh</span></li>
+          <li><span class="tone-key">aa / ee / ii / uu</span><span class="tone-out">â ê î û</span></li>
+          <li><span class="tone-key">w / v</span><span class="tone-out">ṳ / o̤</span></li>
+        </ul>
+      </div>
+
+      <div class="guide-section">
+        <h3>Tips</h3>
+        <p class="guide-note">
+          <strong>Switch POJ / EN:</strong> Tap <kbd class="kbd">Shift</kbd> inside the editor (holding Shift + letter still types capitals normally).<br />
+          <strong>Undo tone / literal letter:</strong> Double-tap the key (e.g. <code>fijj → fij</code>, <code>kannn → kann</code>, <code>beee → bee</code>, <code>dd → d</code>), or press <kbd class="kbd">Backspace</kbd> to strip the tone mark.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./rules-poj.js"></script>
+  <script src="./ime-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
