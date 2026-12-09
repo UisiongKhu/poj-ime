@@ -228,7 +228,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(16px, 4vw, 40px);
+  padding: clamp(14px, 3vw, 32px);
 }
 
 .workspace {
@@ -489,8 +489,8 @@ body {
 
 #poj-editor {
   width: 100%;
-  min-height: clamp(320px, 54dvh, 540px);
-  padding: clamp(22px, 3.5vw, 34px) clamp(22px, 4vw, 36px);
+  min-height: clamp(260px, 50dvh, 520px);
+  padding: clamp(20px, 3vw, 32px) clamp(22px, 3.8vw, 34px);
   border: 0;
   border-radius: var(--radius-sheet);
   background: transparent;
@@ -961,6 +961,13 @@ button:focus-visible {
   color: var(--text-primary);
 }
 
+/* Touch-primary devices (phones & tablets): keep mode switch visible, hide Shift hint */
+@media (hover: none) and (pointer: coarse) {
+  .shift-hint {
+    display: none;
+  }
+}
+
 /* Responsive Adjustments */
 @media (max-width: 560px) {
   .topbar {
@@ -974,8 +981,7 @@ button:focus-visible {
   }
 
   .brand-subtitle,
-  .shift-hint,
-  .mode-switch {
+  .shift-hint {
     display: none;
   }
 
@@ -988,25 +994,28 @@ button:focus-visible {
     margin-top: 0;
   }
 
-  .switch-stack {
-    align-items: center;
-  }
-
   .font-btn {
     height: 26px;
     padding: 0 8px;
     font-size: 0.75rem;
-    max-width: 122px;
+    max-width: 112px;
+  }
+
+  /* Compact language mode switch on narrow touch screens */
+  .mode-btn {
+    min-width: 52px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 0.75rem;
   }
 
   .font-size-switch {
-    width: 108px;
-    height: 26px;
+    height: 22px;
   }
 
   .size-btn,
   .size-readout {
-    height: 22px;
+    height: 18px;
   }
 
   #poj-editor {
@@ -1063,6 +1072,27 @@ button:focus-visible {
 
   .guide-list {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Narrow PC windows only (mouse/trackpad): hide language mode switch & show slim font size switch */
+@media (max-width: 560px) and (hover: hover) and (pointer: fine) {
+  .mode-switch {
+    display: none;
+  }
+
+  .switch-stack {
+    align-items: center;
+  }
+
+  .font-size-switch {
+    width: 108px;
+    height: 26px;
+  }
+
+  .size-btn,
+  .size-readout {
+    height: 22px;
   }
 }
 

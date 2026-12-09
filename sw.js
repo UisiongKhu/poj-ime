@@ -1,13 +1,13 @@
-/* Service Worker for POJ IME (offline-first app shell + lazy font caching) */
-const CACHE_NAME = "poj-ime-cache-v3";
+/* Service Worker for POJ IME (network-first app shell + cache-first fonts/icons) */
+const CACHE_NAME = "poj-ime-cache-v5";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
-  "./ime-engine.js",
-  "./rules-poj.js",
+  "./styles.css?v=5",
+  "./app.js?v=5",
+  "./ime-engine.js?v=5",
+  "./rules-poj.js?v=5",
   "./manifest.webmanifest",
   "./fonts/Andika-Regular.woff2",
   "./icons/icon.svg",
@@ -46,12 +46,11 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) {
-    // Pass cross-origin requests (e.g. optional Google UI fonts) through network-first
     return;
   }
 
-  // Cache-first for bundled font files (immutable once cached)
-  if (url.pathname.includes("/fonts/")) {
+  // Cache-first for immutable bundled fonts & icons
+  if (url.pathname.includes("/fonts/") || url.pathname.includes("/icons/")) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
@@ -67,20 +66,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for app shell & navigation so updates arrive cleanly while working offline
+  // Network-first for HTML/CSS/JS so updates never mix old CSS with new HTML,
+  // falling back cleanly to cache when offline.
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached || caches.match("./index.html"));
-
-      return cached || networkFetch;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
   );
 });
