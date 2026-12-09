@@ -8,6 +8,14 @@
     name="description"
     content="Web-based Taiwanese Pe̍h-ōe-jī (POJ) input method implementing Keyman taigi_viet_telex 2.0.1. Type POJ directly in your browser with Shift-tap POJ/EN switching."
   />
+  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="POJ IME" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -106,7 +114,7 @@
           placeholder="Start typing in POJ… e.g. Tair-gis Pehj-oej-jij → Tâi-gí Pe̍h-ōe-jī (tap Shift for EN)"
         ></textarea>
         <div id="mode-toast" class="mode-toast" role="status" aria-live="polite">
-          POJ · 白話字
+          POJ · Pe̍h-ōe-jī
         </div>
       </div>
 
@@ -157,6 +165,21 @@
               <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"></path>
             </svg>
             <span>Keys</span>
+          </button>
+
+          <button
+            id="btn-install"
+            type="button"
+            class="action-btn"
+            title="Install POJ IME as a standalone app"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Install</span>
           </button>
 
           <button

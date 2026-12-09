@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Apple-inspired anodized silver / aluminum surface -->
+    <linearGradient id="silverBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4F5F7" />
+      <stop offset="48%" stop-color="#DFE2E7" />
+      <stop offset="100%" stop-color="#C5C9D1" />
+    </linearGradient>
+    <linearGradient id="trayBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9BFC8" />
+      <stop offset="100%" stop-color="#CFD4DC" />
+    </linearGradient>
+    <linearGradient id="keyCap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F3F6" />
+    </linearGradient>
+    <linearGradient id="jiInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2C2D30" />
+      <stop offset="100%" stop-color="#141517" />
+    </linearGradient>
+    <filter id="jiLift" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#FFFFFF" flood-opacity="0.72" />
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1D1D1F" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Base silver squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#silverBg)" />
+  <!-- Specular inner rim -->
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="4" />
+
+  <!-- Apple Magic Keyboard motif in background -->
+  <g>
+    <!-- Recessed aluminum keyboard tray -->
+    <rect x="48" y="138" width="416" height="252" rx="28" fill="url(#trayBg)" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2.5" />
+
+    <!-- Subtle keycap ledge shadows -->
+    <g fill="#7A808B" fill-opacity="0.28">
+      <!-- Row 1 -->
+      <rect x="72" y="167" width="54" height="43" rx="9" />
+      <rect x="136" y="167" width="54" height="43" rx="9" />
+      <rect x="200" y="167" width="54" height="43" rx="9" />
+      <rect x="264" y="167" width="54" height="43" rx="9" />
+      <rect x="328" y="167" width="54" height="43" rx="9" />
+      <rect x="392" y="167" width="48" height="43" rx="9" />
+      <!-- Row 2 -->
+      <rect x="72" y="222" width="66" height="43" rx="9" />
+      <rect x="148" y="222" width="54" height="43" rx="9" />
+      <rect x="212" y="222" width="54" height="43" rx="9" />
+      <rect x="276" y="222" width="54" height="43" rx="9" />
+      <rect x="340" y="222" width="54" height="43" rx="9" />
+      <rect x="404" y="222" width="36" height="43" rx="9" />
+      <!-- Row 3 -->
+      <rect x="72" y="277" width="80" height="43" rx="9" />
+      <rect x="162" y="277" width="54" height="43" rx="9" />
+      <rect x="226" y="277" width="54" height="43" rx="9" />
+      <rect x="290" y="277" width="54" height="43" rx="9" />
+      <rect x="354" y="277" width="86" height="43" rx="9" />
+      <!-- Row 4 -->
+      <rect x="72" y="332" width="66" height="36" rx="9" />
+      <rect x="148" y="332" width="216" height="36" rx="9" />
+      <rect x="374" y="332" width="66" height="36" rx="9" />
+    </g>
+
+    <!-- White/pearl Apple keycaps -->
+    <g fill="url(#keyCap)" fill-opacity="0.72">
+      <!-- Row 1 -->
+      <rect x="72" y="163" width="54" height="43" rx="9" />
+      <rect x="136" y="163" width="54" height="43" rx="9" />
+      <rect x="200" y="163" width="54" height="43" rx="9" />
+      <rect x="264" y="163" width="54" height="43" rx="9" />
+      <rect x="328" y="163" width="54" height="43" rx="9" />
+      <rect x="392" y="163" width="48" height="43" rx="9" />
+      <!-- Row 2 -->
+      <rect x="72" y="218" width="66" height="43" rx="9" />
+      <rect x="148" y="218" width="54" height="43" rx="9" />
+      <rect x="212" y="218" width="54" height="43" rx="9" />
+      <rect x="276" y="218" width="54" height="43" rx="9" />
+      <rect x="340" y="218" width="54" height="43" rx="9" />
+      <rect x="404" y="218" width="36" height="43" rx="9" />
+      <!-- Row 3 -->
+      <rect x="72" y="273" width="80" height="43" rx="9" />
+      <rect x="162" y="273" width="54" height="43" rx="9" />
+      <rect x="226" y="273" width="54" height="43" rx="9" />
+      <rect x="290" y="273" width="54" height="43" rx="9" />
+      <rect x="354" y="273" width="86" height="43" rx="9" />
+      <!-- Row 4 -->
+      <rect x="72" y="328" width="66" height="36" rx="9" />
+      <rect x="148" y="328" width="216" height="36" rx="9" />
+      <rect x="374" y="328" width="66" height="36" rx="9" />
+    </g>
+  </g>
+
+  <!-- Crisp foreground "JĪ" in deep Space Gray -->
+  <g fill="url(#jiInk)" filter="url(#jiLift)">
+    <!-- J -->
+    <path d="M210 176 h44 v138 c0 50 -28 76 -72 76 c-24 0 -44 -8 -58 -22 l20 -31 c10 9 21 15 35 15 c21 0 31 -13 31 -39 Z" />
+    <!-- I -->
+    <rect x="314" y="176" width="44" height="210" rx="6" />
+    <!-- Macron (U+0304) -->
+    <rect x="292" y="124" width="88" height="26" rx="10" />
+  </g>
+</svg>

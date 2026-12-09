@@ -12,11 +12,11 @@ A lightweight, zero-dependency, browser-based Taiwanese **Pe̍h-ōe-jī (POJ)** 
   - Shortcuts: `aa` → `â`, `ee` → `ê`, `ii` → `î`, `uu` → `û`, `oo` / `q` → `o͘`, `nn` → `ⁿ`, `d` → `ch`, `x` → `chh`, `w` → `ṳ`, `v` → `o̤`
   - Double-tap undo (`fijj` → `fij`, `kannn` → `kann`, `dd` → `d`) and Backspace tone stripping
 - **Built-in Font Selector** — bundles 6 **Extend**-verified SIL/Noto fonts (`Andika`, `Gentium`, `Charis`, `Doulos SIL`, `Noto Sans`, `Noto Serif`) that cleanly render `i` with tone marks + `U+0323` without an extra dot, plus all 7 fonts from [`aiongg/POJFonts`](https://github.com/aiongg/POJFonts) (`NunitoPOJ`, `poj-Garamond`, `POJ ChhiuKi`, `POJ HaiMi`, `poj-Phiaute`, `GochiHandPOJ`, `POJVibes`).
-- **Offline-ready & privacy-first** — pure static HTML/CSS/JS with bundled local fonts and no build step; saves draft, mode, font, and theme locally in `localStorage`.
+- **Installable PWA & offline-ready** — pure static HTML/CSS/JS with a Web App Manifest (`manifest.webmanifest`) and offline-first Service Worker (`sw.js`). Installable as a standalone app window on desktop and mobile with zero admin privileges; caches core assets, the default font, and any selected fonts for full offline use. Saves draft, mode, font, and theme locally in `localStorage`.
 
 ## Usage
 
-Open `index.html` directly in any modern browser, or serve the folder on any static host (GitHub Pages, Cloudflare Pages, Netlify, Vercel, or `python3 -m http.server`).
+Open https://uisiongkhu.github.io/poj-ime/ (and click **Install** or your browser's install icon to use it as a standalone offline app), open `index.html` directly, or serve the folder on any static host.
 
 ## Verification
 
