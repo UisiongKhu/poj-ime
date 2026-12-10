@@ -13,6 +13,8 @@
   "use strict";
 
   const DOT_BELOW = "\u0323";
+  const SUP_LOWER_N = "\u207F"; // ⁿ
+  const SUP_UPPER_N = "\u1D3A"; // ᴺ
 
   // Precomposed POJ characters that already carry a tone mark
   const PRECOMPOSED_TONED_RE =
@@ -21,8 +23,8 @@
   // Combining above-tone marks used in POJ
   const COMBINING_TONE_RE = /[\u0300\u0301\u0302\u0303\u0304\u0306\u030D]/;
 
-  // Trailing syllable fragment (letters, superscript ⁿ, and combining marks)
-  const TRAILING_SYLLABLE_RE = /([\p{L}\u207F\u0300-\u036F]+)$/u;
+  // Trailing syllable fragment (letters, superscript ⁿ/ᴺ, and combining marks)
+  const TRAILING_SYLLABLE_RE = /([\p{L}\u207F\u1D3A\u0300-\u036F]+)$/u;
 
   /**
    * Insert U+0323 right after the tone-bearing character (precomposed or base + above tone)
@@ -61,6 +63,8 @@
 
     /**
      * Raw Keyman longest-context-first lookup directly against pojRules.
+     * Transparently maps uppercase superscript ᴺ (U+1D3A) to ⁿ (U+207F) during lookup
+     * and restores ᴺ in the output so all uppercase nasalized tone rules work seamlessly.
      *
      * @param {string} beforeText
      * @param {string} key
@@ -74,13 +78,18 @@
 
       const limit = Math.min(this.maxCtxLen[key] || 0, beforeText.length);
       for (let len = limit; len >= 0; len--) {
-        const suffix = len > 0 ? beforeText.slice(beforeText.length - len) : "";
-        if (Object.prototype.hasOwnProperty.call(bucket, suffix)) {
+        const rawSuffix = len > 0 ? beforeText.slice(beforeText.length - len) : "";
+        const hasUpperSupN = rawSuffix.includes(SUP_UPPER_N);
+        const lookupSuffix = hasUpperSupN
+          ? rawSuffix.replaceAll(SUP_UPPER_N, SUP_LOWER_N)
+          : rawSuffix;
+        if (Object.prototype.hasOwnProperty.call(bucket, lookupSuffix)) {
+          const rawOut = bucket[lookupSuffix];
           return {
             matched: true,
             replaceLen: len,
-            output: bucket[suffix],
-            context: suffix,
+            output: hasUpperSupN ? rawOut.replaceAll(SUP_LOWER_N, SUP_UPPER_N) : rawOut,
+            context: rawSuffix,
           };
         }
       }
@@ -133,14 +142,24 @@
 
     /**
      * Find the longest matching rule for the text immediately preceding the caret,
-     * including Z -> U+0323 combining dot below at the tone-mark position.
+     * including "--" -> " ·", "NN" -> "ᴺ", and "Z" -> U+0323 combining dot below.
      *
      * @param {string} beforeText Text before the caret (selectionStart)
      * @param {string} key Single character, 'BKSP', or 'SHIFT_BKSP'
      * @returns {{ matched: boolean, replaceLen?: number, output?: string, context?: string }}
      */
     match(beforeText, key) {
-      // 0. Double hyphen "--" -> " ·" (space + U+00B7 middle dot), triple "-" -> literal "--"
+      // 0a. Uppercase "NN" -> "ᴺ" (U+1D3A), "ᴺ" + "N" -> "NN"
+      if (key === "N") {
+        if (beforeText.endsWith(SUP_UPPER_N)) {
+          return { matched: true, replaceLen: 1, context: SUP_UPPER_N, output: "NN" };
+        }
+        if (beforeText.endsWith("N") && !beforeText.endsWith("ṲN")) {
+          return { matched: true, replaceLen: 1, context: "N", output: SUP_UPPER_N };
+        }
+      }
+
+      // 0b. Double hyphen "--" -> " ·" (space + U+00B7 middle dot), triple "-" -> literal "--"
       if (key === "-") {
         if (beforeText.endsWith("--")) {
           return { matched: true, replaceLen: 2, context: "--", output: "---" };

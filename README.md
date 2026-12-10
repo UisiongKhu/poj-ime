@@ -9,7 +9,7 @@ A lightweight, zero-dependency, browser-based Taiwanese **Pe̍h-ōe-jī (POJ)** 
 - **Complete `taigi_viet_telex` 2.0.1 fidelity** — compiled directly from the official Keyman `.kmn` rule table:
   - Tone marks: `s` (2), `f` (3), `r` (5), `j` (7 & 8), `w` (9), `x` (~)
   - Combining dot below (`U+0323`): press `z` to place a dot below at the syllable's tone-mark position (works before or after tone keys; double-tap `zz` for literal `z`)
-  - Shortcuts: `aa` → `â`, `ee` → `ê`, `ii` → `î`, `uu` → `û`, `oo` / `q` → `o͘`, `nn` → `ⁿ`, `d` → `ch`, `x` → `chh`, `w` → `ṳ`, `v` → `o̤`, `--` → ` ·`
+  - Shortcuts: `aa` → `â`, `ee` → `ê`, `ii` → `î`, `uu` → `û`, `oo` / `q` → `o͘`, `nn` → `ⁿ`, `NN` → `ᴺ`, `d` → `ch`, `x` → `chh`, `w` → `ṳ`, `v` → `o̤`, `--` → ` ·`
   - Double-tap undo (`fijj` → `fij`, `kannn` → `kann`, `dd` → `d`) and Backspace tone stripping
 - **Built-in Font Selector** — bundles 6 **Extend**-verified SIL/Noto fonts (`Andika`, `Gentium`, `Charis`, `Doulos SIL`, `Noto Sans`, `Noto Serif`) that cleanly render `i` with tone marks + `U+0323` without an extra dot, plus all 7 fonts from [`aiongg/POJFonts`](https://github.com/aiongg/POJFonts) (`NunitoPOJ`, `poj-Garamond`, `POJ ChhiuKi`, `POJ HaiMi`, `poj-Phiaute`, `GochiHandPOJ`, `POJVibes`).
 - **Installable PWA & offline-ready** — pure static HTML/CSS/JS with a Web App Manifest (`manifest.webmanifest`) and offline-first Service Worker (`sw.js`). Installable as a standalone app window on desktop and mobile with zero admin privileges; caches core assets, the default font, and any selected fonts for full offline use. Saves draft, mode, font, and theme locally in `localStorage`.

@@ -1,13 +1,13 @@
 /* Service Worker for POJ IME (network-first app shell + cache-first fonts/icons) */
-const CACHE_NAME = "poj-ime-cache-v6";
+const CACHE_NAME = "poj-ime-cache-v7";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6",
-  "./app.js?v=6",
-  "./ime-engine.js?v=6",
-  "./rules-poj.js?v=6",
+  "./styles.css?v=7",
+  "./app.js?v=7",
+  "./ime-engine.js?v=7",
+  "./rules-poj.js?v=7",
   "./manifest.webmanifest",
   "./fonts/Andika-Regular.woff2",
   "./icons/icon.svg",
