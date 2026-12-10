@@ -174,6 +174,14 @@ const cases = [
   [["t", "a", "i", "z", "BKSP"], "tai"],
   [["t", "a", "i", "r", "z", "BKSP"], "tâi"],
   [["t", "a", "i", "r", "z", "BKSP", "BKSP"], "tai"],
+
+  // Double hyphen "--" -> " ·" (space + U+00B7 middle dot)
+  ["--", " \u00B7"],
+  ["kongs--lair", "kóng \u00B7lâi"],
+  ["diahj--lohj-khif", "chia̍h \u00B7lo̍h-khì"],
+  ["---", "--"],
+  ["----", "---"],
+  [["k", "o", "n", "g", "s", "-", "-", "BKSP"], "kóng-"],
 ];
 
 for (const [input, expected] of cases) {
