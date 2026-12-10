@@ -182,6 +182,20 @@ const cases = [
   ["---", "--"],
   ["----", "---"],
   [["k", "o", "n", "g", "s", "-", "-", "BKSP"], "kóng-"],
+
+  // Uppercase "NN" -> "ᴺ" (U+1D3A) and uppercase nasalized syllables
+  ["NN", "\u1D3A"],
+  ["NNN", "NN"],
+  ["SANN", "SA\u1D3A"],
+  ["SANNS", "SÁ\u1D3A"],
+  ["SANNs", "SÁ\u1D3A"],
+  ["SANNSF", "SÀ\u1D3A"],
+  ["SANNSS", "SA\u1D3AS"],
+  ["KOANNS", "KÓA\u1D3A"],
+  ["SANNZ", "SA\u0323\u1D3A"],
+  ["SANNSZ", "SÁ\u0323\u1D3A"],
+  ["SANNZS", "SÁ\u0323\u1D3A"],
+  [["K", "O", "A", "N", "N", "S", "BKSP"], "KOA\u1D3A"],
 ];
 
 for (const [input, expected] of cases) {
