@@ -140,6 +140,24 @@
      * @returns {{ matched: boolean, replaceLen?: number, output?: string, context?: string }}
      */
     match(beforeText, key) {
+      // 0. Double hyphen "--" -> " ·" (space + U+00B7 middle dot), triple "-" -> literal "--"
+      if (key === "-") {
+        if (beforeText.endsWith("--")) {
+          return { matched: true, replaceLen: 2, context: "--", output: "---" };
+        }
+        if (beforeText.endsWith(" \u00B7")) {
+          return { matched: true, replaceLen: 2, context: " \u00B7", output: "--" };
+        }
+        if (beforeText.endsWith("-")) {
+          return { matched: true, replaceLen: 1, context: "-", output: " \u00B7" };
+        }
+        return { matched: false };
+      }
+
+      if ((key === "BKSP" || key === "SHIFT_BKSP") && beforeText.endsWith(" \u00B7")) {
+        return { matched: true, replaceLen: 2, context: " \u00B7", output: "-" };
+      }
+
       const sylMatch = beforeText.match(TRAILING_SYLLABLE_RE);
       const syl = sylMatch ? sylMatch[1] : "";
       const hasDotBelow = syl.includes(DOT_BELOW);
